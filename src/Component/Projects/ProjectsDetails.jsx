@@ -97,7 +97,7 @@ const ProjectsDetails = () => {
                             {project.technologies.map((tech, index) => (
                                 <span
                                     key={index}
-                                    className="px-4 py-2 rounded-full text-blue-700 dark:text-blue-300 text-sm font-semibold border border-blue-200/50 dark:border-blue-700/30 text-sm font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
+                                    className="px-4 py-2 rounded-full text-blue-700 dark:text-blue-300 border border-blue-200/50 dark:border-blue-700/30 text-sm font-semibold shadow-md hover:shadow-lg hover:scale-105 transition-all duration-300"
                                 >
                                     {tech}
                                 </span>

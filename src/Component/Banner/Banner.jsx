@@ -130,8 +130,8 @@ const Banner = () => {
         bg-[rgba(241,225,220,0.3)] dark:bg-gray-950/50
         rounded-full overflow-hidden
         border-1
-        shadow-[0_0_30px_rgba(224,122,83,0.3)]
-        dark:shadow-[0_0_30px_rgba(40,116,184,0.3)]
+        shadow-[0_0_30px_rgba(224,122,83,0.2)]
+        dark:shadow-[0_0_20px_rgba(40,116,184,0.2)]
         transition-transform duration-300 hover:scale-[1.02]">
                         <img
                             src={myPic}
