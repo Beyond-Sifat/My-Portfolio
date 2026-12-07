@@ -1,153 +1,196 @@
-import { ChevronDown, Download, Facebook, Github, Instagram, Linkedin, Twitter } from "lucide-react";
-import { useEffect, useState } from "react";
-import "./banner.css"
-import myPic from "../../assets/sifat.png"
+import gsap from 'gsap';
+import { ArrowDown, ArrowUpRight, Download, Facebook, Github, Instagram, Linkedin, Twitter } from 'lucide-react';
+import { motion as Motion } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import Tilt from 'react-parallax-tilt';
+import myPic from '../../assets/sifat.png';
+
+const socialLinks = [
+    { name: 'GitHub', href: 'https://github.com/Beyond-Sifat', icon: Github },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/in/beyond-sifat', icon: Linkedin },
+    { name: 'X (Twitter)', href: 'https://x.com/beyond_sifat', icon: Twitter },
+    { name: 'Facebook', href: 'https://www.facebook.com/beyond.sifat', icon: Facebook },
+    { name: 'Instagram', href: 'https://www.instagram.com/beyond_sifat', icon: Instagram },
+];
 
 const Banner = () => {
-    const [displayText, setDisplayText] = useState('')
-    const role = "Junior Frontend-Focused MERN Stack Developer"
+    const [displayText, setDisplayText] = useState('');
+    const role = 'Junior Frontend-Focused MERN Stack Developer';
+    const heroRef = useRef(null);
 
     useEffect(() => {
-        let index = 0
+        let index = 0;
         const timer = setInterval(() => {
             if (index <= role.length) {
-                setDisplayText(role.slice(0, index))
-                index++
+                setDisplayText(role.slice(0, index));
+                index++;
             } else {
-                clearInterval(timer)
+                clearInterval(timer);
             }
-        }, 100)
+        }, 50);
         return () => clearInterval(timer);
+    }, []);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from('.hero-stagger', {
+                y: 26,
+                opacity: 0,
+                duration: 0.75,
+                stagger: 0.09,
+                ease: 'power3.out',
+                clearProps: 'transform',
+            });
+        }, heroRef);
+
+        return () => ctx.revert();
     }, []);
 
     const scrollToSection = (sectionId) => {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
     };
-    // bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:bg-gradient-to-br dark:from-slate-900 dark:via-gray-900 dark:to-slate-800
-    return (
-        <section
-            className='min-h-screen flex items-center justify-center relative overflow-hidden '
-        >
-            {/* Background Effects */}
-            <div className="absolute inset-0">
-                <div className="absolute top-20 left-20 w-72 h-72 dark:bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-                {/* <div className="absolute bottom-20 right-20 w-96 h-96  dark:bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div> */}
-                {/* <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r dark:from-blue-600/5 dark:to-purple-600/5 rounded-full blur-2xl"></div> */}
-            </div>
 
-            <div className="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-10 items-center">
-                {/* Text Section */}
-                <div className="animation text-center md:text-left">
-                    <h1 className="text-5xl md:text-7xl font-bold text-gradient mb-6 leading-tight max-md:pt-20">
-                        Hi! I'm{" "}
-                        <span >
-                            Sifat
+    return (
+        <section ref={heroRef} className="relative flex min-h-[calc(100vh-73px)] items-center py-16 md:py-24">
+            <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 md:grid-cols-12">
+                {/* Text Column */}
+                <div className="text-center md:col-span-7 md:text-left">
+                    <div className="hero-stagger mb-6 inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-1.5 shadow-sm">
+                        <span className="relative flex h-2.5 w-2.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-primary)] opacity-75" />
+                            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]" />
                         </span>
+                        <span className="font-mono-tech text-xs font-medium tracking-wider text-[var(--text-muted)] uppercase">
+                            Available for Work
+                        </span>
+                    </div>
+
+                    <h1 className="hero-stagger mb-4 text-5xl font-bold tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-7xl">
+                        Hi, I&apos;m{' '}
+                        <span className="text-accent-gradient">Sifat</span>
+                        <span className="text-[var(--accent-secondary)]">.</span>
                     </h1>
-                    <h2 className="text-2xl md:text-3xl text-gray-600 dark:text-white mb-8 min-h-[2.5rem] font-medium">
-                        {displayText}
-                        <span className="animate-pulse text-black dark:text-white">|</span>
+
+                    <h2 className="hero-stagger font-mono-tech mb-6 min-h-[2rem] text-base font-medium text-[var(--text-muted)] sm:text-lg">
+                        <span>{displayText}</span>
+                        <span
+                            aria-hidden="true"
+                            className="ml-1 inline-block h-5 w-[2px] animate-pulse bg-[var(--accent-primary)] align-middle"
+                        />
                     </h2>
-                    <p className="text-lg text-gray-600 dark:text-gray-400 mb-12 max-w-2xl leading-relaxed">
-                        Crafting exceptional digital experiences with modern technologies.
-                        Specialized in building scalable web applications using MongoDB,
-                        Express.js, React, Node.js, and Tailwind CSS.
+
+                    <p className="hero-stagger mx-auto mb-10 max-w-xl text-base leading-relaxed text-[var(--text-muted)] sm:text-lg md:mx-0">
+                        Crafting interactive, scalable web applications using{' '}
+                        <span className="font-semibold text-[var(--text-primary)]">MongoDB</span>,{' '}
+                        <span className="font-semibold text-[var(--text-primary)]">Express.js</span>,{' '}
+                        <span className="font-semibold text-[var(--text-primary)]">React</span>,{' '}
+                        <span className="font-semibold text-[var(--text-primary)]">Node.js</span>, and{' '}
+                        <span className="font-semibold text-[var(--text-primary)]">Tailwind CSS</span>—with
+                        a strong focus on fluid motion and user experience.
                     </p>
 
                     {/* Action Buttons */}
-                    <div className="flex flex-col md:flex-row gap-4 md:justify-start justify-center">
+                    <div className="hero-stagger flex flex-wrap items-center justify-center gap-3.5 md:justify-start">
                         <button
+                            type="button"
                             onClick={() => scrollToSection('projects')}
-                            className="px-8 py-4 font-semibold rounded-full hover:scale-105 transition-all duration-300 bg-black text-white dark:bg-white dark:text-black">
+                            className="btn-primary-motion inline-flex min-h-[46px] items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
+                        >
                             View My Work
+                            <ArrowUpRight size={17} />
                         </button>
+
                         <button
+                            type="button"
                             onClick={() => scrollToSection('contact')}
-                            className="px-8 py-4 font-semibold rounded-full border border-gray-300 dark:border-gray-600 bg-white dark:bg-black dark:text-white dark:shadow-white/10 hover:shadow-lg hover:scale-105 transition-all duration-300">
+                            className="btn-outline-motion inline-flex min-h-[46px] items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
+                        >
                             Get In Touch
                         </button>
 
                         <a
-                            href="https://drive.google.com/uc?export=download&id=1DUuRq_1qB2gihxrgk1-8z_v4fZvSsIK-"
+                            href="https://drive.google.com/file/d/1vrwY6JXCO2pzZqrFe7aLGxx3Y-7sSwEb/view?usp=sharing"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-8 py-4 font-semibold rounded-full flex items-center gap-2 justify-center md:justify-start hover:scale-105 transition-all duration-300 bg-black text-white border border-gray-600 dark:shadow-white/10 hover:shadow-lg"
+                            className="btn-outline-motion inline-flex min-h-[46px] items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold"
                         >
-                            <Download size={18} />
+                            <Download size={16} />
                             My Resume
                         </a>
                     </div>
 
                     {/* Social Links */}
-                    <div className="flex justify-center md:justify-start gap-4 mt-8">
-                        <a
-                            href="https://github.com/Beyond-Sifat"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-full bg-gray-200/80 dark:bg-gray-700/80 transition-all duration-300 hover:scale-110 group"
-                        >
-                            <Github className="text-gray-800 dark:text-gray-200 group-hover:fill-black" size={20} />
-                        </a>
-                        <a
-                            href="https://www.linkedin.com/in/beyond-sifat"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-full bg-gray-200/80 dark:bg-gray-700/80 transition-all duration-300 hover:scale-110 group"
-                        >
-                            <Linkedin className="text-gray-800 dark:text-gray-200 group-hover:text-blue-500" size={20} />
-                        </a>
-                        <a
-                            href="https://x.com/beyond_sifat"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-full bg-gray-200/80 dark:bg-gray-700/80 transition-all duration-300 hover:scale-110 group"
-                        >
-                            <Twitter className="text-gray-800 dark:text-gray-200 group-hover:fill-blue-400" size={20} />
-                        </a>
-                        <a
-                            href="https://www.facebook.com/beyond.sifat"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-full bg-gray-200/80 dark:bg-gray-700/80 hover:bg-blue-400 transition-all duration-300 hover:scale-110 group"
-                        >
-                            <Facebook className="text-gray-800 dark:text-gray-200 group-hover:fill-white group-hover:text-white" size={20} />
-                        </a>
-                        <a
-                            href="https://www.instagram.com/beyond_sifat"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-3 rounded-full bg-gray-200/80 dark:bg-gray-700/80 transition-all duration-300 hover:scale-110 group"
-                        >
-                            <Instagram className="text-gray-800 dark:text-gray-200 group-hover:text-white group-hover:fill-black" size={20} />
-                        </a>
+                    <div className="hero-stagger mt-10 flex items-center justify-center gap-2.5 md:justify-start">
+                        {socialLinks.map((item) => {
+                            const SocialIcon = item.icon;
+                            return (
+                                <Motion.a
+                                    key={item.name}
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={item.name}
+                                    title={item.name}
+                                    whileHover={{ y: -3, scale: 1.06 }}
+                                    whileTap={{ scale: 0.94 }}
+                                    className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] transition-colors duration-200 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                                >
+                                    <SocialIcon size={18} />
+                                </Motion.a>
+                            );
+                        })}
                     </div>
                 </div>
 
-                {/* Image Section */}
-                 {/* shadow-[0_0_20px_rgba(46,184,166,0.3)] */}
-                <div className="flex justify-center md:justify-end">
-                    <div className="w-52 h-52 md:w-96 md:h-96
-        bg-[rgba(241,225,220,0.3)] dark:bg-gray-950/50
-        rounded-full overflow-hidden
-        border-1
-        shadow-[0_0_30px_rgba(224,122,83,0.2)]
-        dark:shadow-[0_0_20px_rgba(40,116,184,0.2)]
-        transition-transform duration-300 hover:scale-[1.02]">
-                        <img
-                            src={myPic}
-                            alt="Sifat"
-                            className="w-full h-full object-cover
-                transition-transform duration-500
-                hover:scale-105"
-                        />
-                    </div>
+                {/* 3D Tilt Portrait Column */}
+                <div className="hero-stagger flex justify-center md:col-span-5 md:justify-end">
+                    <Tilt
+                        tiltMaxAngleX={8}
+                        tiltMaxAngleY={8}
+                        perspective={1000}
+                        scale={1.02}
+                        transitionSpeed={500}
+                        glareEnable
+                        glareMaxOpacity={0.14}
+                        glareColor="#10b981"
+                        className="w-64 sm:w-80 lg:w-96"
+                    >
+                        <div data-cursor="card" className="group relative">
+                            <div
+                                aria-hidden="true"
+                                className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[var(--accent-primary)]/40 via-transparent to-[var(--accent-secondary)]/40 opacity-60 blur-md transition-opacity duration-300 group-hover:opacity-100"
+                            />
+                            <div className="relative overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-2xl">
+                                <img
+                                    src={myPic}
+                                    alt="Sifat — Frontend-Focused MERN Stack Developer"
+                                    className="aspect-[4/4.3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                />
+                                <div className="flex items-center justify-between border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
+                                    <span className="font-mono-tech text-xs text-[var(--text-muted)]">
+                                        BEYOND_SIFAT
+                                    </span>
+                                    <span className="font-mono-tech text-xs font-semibold text-[var(--accent-primary)]">
+                                        MERN // FRONTEND
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </Tilt>
                 </div>
             </div>
 
             {/* Scroll Indicator */}
-            <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-                <ChevronDown className="text-black dark:text-white opacity-60" size={32} />
-            </div>
+            <Motion.button
+                type="button"
+                aria-label="Scroll to About section"
+                onClick={() => scrollToSection('about')}
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                className="btn-outline-motion absolute bottom-6 left-1/2 hidden -translate-x-1/2 items-center justify-center rounded-full p-2.5 md:flex"
+            >
+                <ArrowDown size={16} />
+            </Motion.button>
         </section>
     );
 };

@@ -1,41 +1,42 @@
-// src/components/Contact.jsx
-import { Mail, Phone, MessageCircle, Send } from "lucide-react";
-import { useState } from "react";
 import emailjs from '@emailjs/browser';
-// import { motion } from "framer-motion";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Mail, MessageCircle, Phone, Send } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import MotionCard from '../MotionCard';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Contact = () => {
     const [form, setForm] = useState({
-        name: "",
-        email: "",
-        phone: "",
-        message: "",
+        name: '',
+        email: '',
+        phone: '',
+        message: '',
     });
     const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState(null);
+    const sectionRef = useRef(null);
 
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            gsap.from('.contact-reveal', {
+                y: 28,
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.12,
+                ease: 'power3.out',
+                clearProps: 'transform',
+                scrollTrigger: {
+                    trigger: sectionRef.current,
+                    start: 'top 78%',
+                    once: true,
+                },
+            });
+        }, sectionRef);
 
-    const leftRef = useRef(null);
-    const rightRef = useRef(null);
-
-    const { scrollYProgress: leftProgress } = useScroll({
-        target: leftRef,
-        offset: ["0.2 1", "0.2 0.7"]  // enter & exit animation
-    });
-
-    const { scrollYProgress: rightProgress } = useScroll({
-        target: rightRef,
-        offset: ["0.2 1", "0.2 0.7"]
-    });
-
-    const leftX = useTransform(leftProgress, [0, 1], [-80, 0]);
-    const leftOpacity = useTransform(leftProgress, [0, 1], [0, 1]);
-
-    const rightX = useTransform(rightProgress, [0, 1], [80, 0]);
-    const rightOpacity = useTransform(rightProgress, [0, 1], [0, 1]);
-
-
+        return () => ctx.revert();
+    }, []);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -44,11 +45,11 @@ const Contact = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         if (!form.email || !form.message) return;
-        try {
 
-            setLoading(true)
+        try {
+            setLoading(true);
+            setStatus(null);
             await emailjs.send(
                 import.meta.env.VITE_EMAILJS_SERVICE_ID,
                 import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
@@ -62,175 +63,216 @@ const Contact = () => {
                     publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
                 }
             );
-            alert("Message sent successfully!");
-            setForm({ name: "", email: "", phone: "", message: "" });
+            setStatus({ type: 'success', text: 'Message sent successfully. I will reply soon!' });
+            setForm({ name: '', email: '', phone: '', message: '' });
         } catch (err) {
             console.error(err);
-            alert("Something went wrong. Please try again.");
+            setStatus({ type: 'error', text: 'Something went wrong. Please try again.' });
         } finally {
             setLoading(false);
         }
     };
-    // bg-gradient-to-br from-gray-900 via-slate-900 to-gray-800 dark:from-black dark:via-gray-900 dark:to-slate-900 text-gray-300 dark:text-gray-400
 
     return (
-        <section
-            id="contact"
-            className="py-20 transition-colors duration-300 relative overflow-hidden"
-        >
-            {/* Background Effects */}
-            <div className="absolute inset-0">
-                <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-500/5 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute bottom-20 right-10 w-80 h-80 bg-purple-400/10 dark:bg-purple-500/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
-            </div>
+        <section ref={sectionRef} id="contact" className="border-t border-[var(--border-hairline)] py-20 md:py-28">
+            <div className="mx-auto max-w-6xl px-6">
+                <div className="contact-reveal mb-14">
+                    <p className="font-mono-tech mb-2 text-xs font-semibold tracking-widest text-[var(--accent-primary)] uppercase">
+                        07 // Contact
+                    </p>
+                    <h2 className="mb-3 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl md:text-5xl">
+                        Get In Touch
+                    </h2>
+                    <p className="max-w-xl text-base text-[var(--text-muted)]">
+                        Have a project in mind or want to collaborate? Drop a message below or reach out directly.
+                    </p>
+                </div>
 
-            <div className="container mx-auto px-6 max-w-6xl relative z-10">
-                <h2 className="text-4xl md:text-5xl font-bold text-center mb-6 text-clack dark:text-white">
-                    Get In Touch
-                </h2>
-                <p className="text-center text-gray-600 dark:text-gray-400 mb-16 text-lg">
-                    Have a question or want to work together? Drop a message below.
-                </p>
-
-                <div className="grid md:grid-cols-2 gap-12">
-                    {/* Contact Information */}
-                    <motion.div
-                        ref={leftRef}
-                        style={{ x: leftX, opacity: leftOpacity }}
-                        className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl dark:shadow-blue-900/20 dark:hover:shadow-blue-900/30 p-8 transition-all duration-300 border border-white/20 dark:border-gray-700/30"
-                    >
-                        <h3 className="text-2xl font-semibold mb-8 text-gray-800 dark:text-gray-100">
-                            Contact Information
-                        </h3>
-
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700/50 dark:to-gray-600/50 hover:scale-105 transition-transform duration-300">
-                                <div className="p-3 rounded-xl bg-black dark:bg-white text-white dark:text-black shadow-lg">
-                                    <Mail size={20} />
-                                </div>
+                <div className="grid gap-10 lg:grid-cols-12">
+                    <div className="contact-reveal lg:col-span-5">
+                        <MotionCard className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-md sm:p-8">
+                            <div className="relative z-10 flex h-full flex-col justify-between">
                                 <div>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">Email</p>
-                                    <p className="font-semibold text-gray-800 dark:text-gray-100">
-                                        syedsifat2004@gmail.com
+                                    <h3 className="mb-6 text-xl font-bold text-[var(--text-primary)]">
+                                        Direct Channels
+                                    </h3>
+
+                                    <div className="space-y-4">
+                                        <a
+                                            href="mailto:syedsifat2004@gmail.com"
+                                            className="flex items-center gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
+                                        >
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-primary)]">
+                                                <Mail size={18} />
+                                            </div>
+                                            <div className="min-w-0">
+                                                <p className="font-mono-tech text-xs text-[var(--text-muted)] uppercase">
+                                                    Email
+                                                </p>
+                                                <p className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                                                    syedsifat2004@gmail.com
+                                                </p>
+                                            </div>
+                                        </a>
+
+                                        <a
+                                            href="tel:+8801865288579"
+                                            className="flex items-center gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
+                                        >
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-primary)]">
+                                                <Phone size={18} />
+                                            </div>
+                                            <div>
+                                                <p className="font-mono-tech text-xs text-[var(--text-muted)] uppercase">
+                                                    Phone
+                                                </p>
+                                                <p className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                                                    +880 1865-288579
+                                                </p>
+                                            </div>
+                                        </a>
+
+                                        <a
+                                            href="https://wa.me/8801865288579"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-primary)]"
+                                        >
+                                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--accent-secondary)]">
+                                                <MessageCircle size={18} />
+                                            </div>
+                                            <div>
+                                                <p className="font-mono-tech text-xs text-[var(--text-muted)] uppercase">
+                                                    WhatsApp
+                                                </p>
+                                                <p className="tabular-nums text-sm font-semibold text-[var(--text-primary)]">
+                                                    +880 1865-288579
+                                                </p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="mt-8 flex items-center gap-2.5 border-t border-[var(--border-hairline)] pt-5">
+                                    <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]" />
+                                    <p className="font-mono-tech text-xs text-[var(--text-muted)]">
+                                        Typical response time: within 24 hours
                                     </p>
                                 </div>
                             </div>
+                        </MotionCard>
+                    </div>
 
-                            <div className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700/50 dark:to-gray-600/50 hover:scale-105 transition-transform duration-300">
-                                <div className="p-3 rounded-xl bg-black dark:bg-white text-white dark:text-black shadow-lg">
-                                    <Phone size={20} />
-                                </div>
-                                <div>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">Phone</p>
-                                    <p className="font-semibold text-gray-800 dark:text-gray-100">
-                                        +880 1865-288579
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-blue-50 to-purple-50 dark:from-gray-700/50 dark:to-gray-600/50 hover:scale-105 transition-transform duration-300">
-                                <div className="p-3 rounded-xl bg-black dark:bg-white text-white dark:text-black shadow-lg">
-                                    <MessageCircle size={20} />
-                                </div>
-                                <div>
-                                    <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">WhatsApp</p>
-                                    <p className="font-semibold text-gray-800 dark:text-gray-100">
-                                        +880 1865-288579
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="mt-8 p-4 rounded-xl bg-[rgba(40,116,184,0.3)] dark:from-blue-900/30 dark:to-purple-900/30 text-blue-700 dark:text-blue-300">
-                            <p className="text-sm font-medium text-center">
-                                I usually reply within a day
-                            </p>
-                        </div>
-                    </motion.div>
-
-                    {/* Contact Form */}
-                    <motion.div
-                        ref={rightRef}
-                        style={{ x: rightX, opacity: rightOpacity }}
-                        className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-2xl shadow-lg hover:shadow-xl dark:shadow-blue-900/20 dark:hover:shadow-blue-900/30 p-8 transition-all duration-300 border border-white/20 dark:border-gray-700/30"
-                    >
-                        <h3 className="text-2xl font-semibold mb-8 text-gray-800 dark:text-gray-100">
+                    <div className="contact-reveal rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 shadow-md sm:p-8 lg:col-span-7">
+                        <h3 className="mb-6 text-xl font-bold text-[var(--text-primary)]">
                             Send a Message
                         </h3>
 
-                        <form onSubmit={handleSubmit} className="space-y-6">
-                            <div>
-                                <label className="block text-sm mb-3 text-gray-600 dark:text-gray-300 font-semibold">
-                                    Your Name
-                                </label>
-                                <input
-                                    type="text"
-                                    name="name"
-                                    placeholder="e.g. Shakil Ahmed"
-                                    required
-                                    value={form.name}
-                                    onChange={handleChange}
-                                    className="w-full p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/30 bg-white/90 dark:bg-gray-700/50 text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60 dark:focus:ring-blue-400/60 focus:border-transparent transition-all duration-300"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm mb-3 text-gray-600 dark:text-gray-300 font-semibold">
-                                    Your Email
-                                </label>
-                                <input
-                                    type="email"
-                                    name="email"
-                                    placeholder="e.g. youremail@example.com"
-                                    required
-                                    value={form.email}
-                                    onChange={handleChange}
-                                    className="w-full p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/30 bg-white/90 dark:bg-gray-700/50 text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60 dark:focus:ring-blue-400/60 focus:border-transparent transition-all duration-300"
-                                />
+                        <form onSubmit={handleSubmit} className="space-y-5">
+                            <div className="grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label
+                                        htmlFor="contact-name"
+                                        className="mb-2 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase"
+                                    >
+                                        Your Name
+                                    </label>
+                                    <input
+                                        id="contact-name"
+                                        type="text"
+                                        name="name"
+                                        placeholder="e.g. Shakil Ahmed"
+                                        required
+                                        value={form.name}
+                                        onChange={handleChange}
+                                        className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
+                                    />
+                                </div>
+
+                                <div>
+                                    <label
+                                        htmlFor="contact-email"
+                                        className="mb-2 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase"
+                                    >
+                                        Your Email
+                                    </label>
+                                    <input
+                                        id="contact-email"
+                                        type="email"
+                                        name="email"
+                                        placeholder="you@example.com"
+                                        required
+                                        value={form.email}
+                                        onChange={handleChange}
+                                        className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
+                                    />
+                                </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm mb-3 text-gray-600 dark:text-gray-300 font-semibold">
+                                <label
+                                    htmlFor="contact-phone"
+                                    className="mb-2 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase"
+                                >
                                     Contact Number
                                 </label>
                                 <input
+                                    id="contact-phone"
                                     type="tel"
                                     name="phone"
                                     placeholder="+880 1XXX-XXXXXX"
                                     required
                                     value={form.phone}
                                     onChange={handleChange}
-                                    className="w-full p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/30 bg-white/90 dark:bg-gray-700/50 text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60 dark:focus:ring-blue-400/60 focus:border-transparent transition-all duration-300"
+                                    className="w-full rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm mb-3 text-gray-600 dark:text-gray-300 font-semibold">
+                                <label
+                                    htmlFor="contact-message"
+                                    className="mb-2 block text-xs font-semibold tracking-wide text-[var(--text-muted)] uppercase"
+                                >
                                     Your Message
                                 </label>
                                 <textarea
+                                    id="contact-message"
                                     name="message"
-                                    rows={5}
+                                    rows={4}
                                     placeholder="Write your message..."
                                     required
                                     value={form.message}
                                     onChange={handleChange}
-                                    className="w-full p-4 rounded-xl border border-gray-200/50 dark:border-gray-600/30 bg-white/90 dark:bg-gray-700/50 text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60 dark:focus:ring-blue-400/60 focus:border-transparent transition-all duration-300 resize-none"
+                                    className="w-full resize-none rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)]/70 transition-colors focus:border-[var(--accent-primary)] focus:outline-none"
                                 />
                             </div>
+
+                            {status && (
+                                <p
+                                    role="status"
+                                    className={`rounded-lg border px-4 py-2.5 text-sm font-medium ${
+                                        status.type === 'success'
+                                            ? 'border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--text-primary)]'
+                                            : 'border-red-500/40 bg-red-500/10 text-red-500'
+                                    }`}
+                                >
+                                    {status.text}
+                                </p>
+                            )}
 
                             <button
                                 type="submit"
                                 disabled={loading}
-                                className="w-full flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-semibold shadow-lg hover:shadow-blue-500/25 dark:hover:shadow-blue-400/25 transition-all duration-300 bg-black dark:bg-white text-white dark:text-black hover:scale-105"
+                                className="btn-primary-motion inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                <Send size={18} />
-                                {loading ? "Sending..." : "Send Message"}
+                                <Send size={16} />
+                                {loading ? 'Sending...' : 'Send Message'}
                             </button>
                         </form>
-                    </motion.div>
+                    </div>
                 </div>
-            </div><br />
-        </section >
+            </div>
+        </section>
     );
 };
 

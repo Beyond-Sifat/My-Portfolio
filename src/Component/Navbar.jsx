@@ -1,94 +1,126 @@
-import { Moon, Sun } from 'lucide-react';
-import useDarkTheme from '../hooks/useDarkTheme';
+import { Menu, Moon, Sun, X } from 'lucide-react';
+import { AnimatePresence, motion as Motion } from 'motion/react';
 import React, { useState } from 'react';
-import { Link } from 'react-router';
-const navLinks = ['Home', 'About', 'Skills', 'Education', 'Projects', 'Contact']
+import { Link, useLocation, useNavigate } from 'react-router';
+import useDarkTheme from '../hooks/useDarkTheme';
+
+const navLinks = ['Home', 'About', 'Experience', 'Skills', 'Education', 'Projects', 'Blog', 'Contact'];
+
 const Navbar = () => {
-    const { theme, themeToggle } = useDarkTheme()
+    const { theme, themeToggle } = useDarkTheme();
     const [openMenu, setOpenMenu] = useState(false);
+    const location = useLocation();
+    const navigate = useNavigate();
 
     const handleScroll = (id) => {
-        const section = document.getElementById(id.toLowerCase());
-        if (section) {
-            section.scrollIntoView({ behavior: "smooth" });
-        }
+        const targetId = id.toLowerCase();
         setOpenMenu(false);
+
+        if (location.pathname !== '/') {
+            navigate('/');
+            setTimeout(() => {
+                document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+            }, 120);
+            return;
+        }
+
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
     };
 
     return (
-        <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-black/75 backdrop-blur border-b border-gray-200 dark:border-gray-800">
-            <div
-                className="container mx-auto px-6 py-5 flex items-center justify-between">
-                {/* Brand */}
-                <Link className="flex items-baseline gap-1 select-none">
-                    <span
-                        className="text-xl font-semibold tracking-wide
-            bg-[linear-gradient(90deg,_#000_0%,_#2b2b2b_50%,_#6a6a6a_100%)]
-            dark:bg-[linear-gradient(90deg,_#fff_0%,_#cfcfcf_50%,_#9a9a9a_100%)]
-            bg-clip-text text-transparent
-        "
-                    >
-                        &lt;Beyond
-                    </span>
-                    <span className="text-xl font-light text-gray-600 dark:text-gray-400">
-                        Sifat/&gt;
-                    </span>
+        <header className="sticky top-0 z-50 w-full border-b border-[var(--border-hairline)] bg-[var(--bg-base)]/80 backdrop-blur-lg">
+            <nav
+                aria-label="Primary Navigation"
+                className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+            >
+                <Link
+                    to="/"
+                    onClick={() => handleScroll('home')}
+                    className="font-mono-tech flex items-center gap-0.5 text-base font-semibold tracking-tight select-none"
+                >
+                    <span className="text-[var(--accent-primary)]">&lt;</span>
+                    <span className="text-[var(--text-primary)]">Beyond</span>
+                    <span className="font-normal text-[var(--text-muted)]">Sifat</span>
+                    <span className="text-[var(--accent-secondary)]">/&gt;</span>
                 </Link>
 
-                {/* Desktop Navigation */}
-                <ul className="hidden md:flex items-center gap-8">
-                    {navLinks.map((link) => (
-                        <li key={link}>
-                            <button
-                                onClick={() => handleScroll(link)}
-                                className="
-                text-sm font-medium
-                text-gray-600 dark:text-gray-400
-                hover:text-black dark:hover:text-white
-                transition-colors
-            "
-                            >
-                                {link}
-                            </button>
-                        </li>
-                    ))}
-
-                    {/* Theme Toggle */}
-                    <button
-                        onClick={themeToggle}
-                        className="ml-2 p-2 rounded-full border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-gray-500 dark:hover:border-gray-400 transition">
-                        {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
-                    </button>
-                </ul>
-
-                {/* Mobile Toggle */}
-                <button
-                    onClick={() => setOpenMenu(!openMenu)}
-                    className="md:hidden
-                            text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white transition"
-                >
-                    {openMenu ? "✕" : "☰"}
-                </button>
-            </div>
-
-            {/* Mobile Menu */}
-            {openMenu && (
-                <div
-                    className="md:hidden bg-white dark:bg-black border-b border-gray-200 dark:border-gray-800">
-                    <ul className="px-6 py-4 space-y-3">
+                <div className="hidden items-center gap-7 md:flex">
+                    <ul className="flex items-center gap-7">
                         {navLinks.map((link) => (
-                            <li
-                                key={link}
-                                onClick={() => handleScroll(link)}
-                                className="text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
-                                {link}
+                            <li key={link}>
+                                <button
+                                    type="button"
+                                    onClick={() => handleScroll(link)}
+                                    className="group relative py-1 text-sm font-medium text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text-primary)]"
+                                >
+                                    {link}
+                                    <span
+                                        aria-hidden="true"
+                                        className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] transition-all duration-250 group-hover:w-full"
+                                    />
+                                </button>
                             </li>
                         ))}
                     </ul>
-                </div>
-            )}
-        </nav>
 
+                    <button
+                        type="button"
+                        onClick={themeToggle}
+                        aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                        className="btn-outline-motion flex h-10 w-10 items-center justify-center rounded-lg"
+                    >
+                        {theme === 'light' ? <Moon size={16} /> : <Sun size={16} />}
+                    </button>
+                </div>
+
+                <div className="flex items-center gap-3 md:hidden">
+                    <button
+                        type="button"
+                        onClick={themeToggle}
+                        aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                        className="btn-outline-motion flex h-11 w-11 items-center justify-center rounded-lg"
+                    >
+                        {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setOpenMenu((prev) => !prev)}
+                        aria-label={openMenu ? 'Close navigation menu' : 'Open navigation menu'}
+                        aria-expanded={openMenu}
+                        className="btn-outline-motion flex h-11 w-11 items-center justify-center rounded-lg"
+                    >
+                        {openMenu ? <X size={18} /> : <Menu size={18} />}
+                    </button>
+                </div>
+            </nav>
+
+            <AnimatePresence>
+                {openMenu && (
+                    <Motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden border-t border-[var(--border-hairline)] bg-[var(--bg-base)] md:hidden"
+                    >
+                        <ul className="flex flex-col px-6 py-4">
+                            {navLinks.map((link) => (
+                                <li key={link}>
+                                    <button
+                                        type="button"
+                                        onClick={() => handleScroll(link)}
+                                        className="flex w-full items-center justify-between py-3 text-left text-sm font-medium text-[var(--text-muted)] transition-colors hover:text-[var(--accent-primary)]"
+                                    >
+                                        <span>{link}</span>
+                                        <span className="font-mono-tech text-xs text-[var(--accent-secondary)]">→</span>
+                                    </button>
+                                </li>
+                            ))}
+                        </ul>
+                    </Motion.div>
+                )}
+            </AnimatePresence>
+        </header>
     );
 };
 

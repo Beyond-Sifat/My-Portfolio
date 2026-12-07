@@ -1,22 +1,26 @@
 import React from 'react';
-import Banner from './Banner/Banner';
 import AboutMe from './About/AboutMe';
-import Skills from './Skills/Skills';
-import Education from './Education/Education';
+import Banner from './Banner/Banner';
+import Blog from './Blog/Blog';
 import Contact from './Contact/Contact';
+import Education from './Education/Education';
+import Experience from './Experience/Experience';
 import Footer from './Footer/Footer';
 import Projects from './Projects/Projects';
+import Skills from './Skills/Skills';
 
 const Home = () => {
     return (
-        <div id='home'>
-            <Banner></Banner>
-            <AboutMe></AboutMe>
-            <Skills></Skills>
-            <Education></Education>
-            <Projects></Projects>
-            <Contact></Contact>
-            <Footer></Footer>
+        <div id="home">
+            <Banner />
+            <AboutMe />
+            <Experience />
+            <Skills />
+            <Education />
+            <Projects />
+            <Blog />
+            <Contact />
+            <Footer />
         </div>
     );
 };

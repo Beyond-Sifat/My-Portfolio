@@ -2,6 +2,7 @@
     {
         "id": 1,
         "name": "NomadAtlas",
+        "category": "MERN",
         "image": "/projectPic/NomadAtlas.png",
         "description": "A web app for remote workers to find a working friendly place with affordable cost. User can calculate monthly cost of living in different places.",
         "technologies": [
@@ -22,6 +23,7 @@
     {
         "id": 2,
         "name": "Thoughts",
+        "category": "Next.js",
         "image": "/projectPic/Thoughts.png",
         "description": "Build a full-stack post platform with secure authentication, protected routes and user- specific content management using Next.js architecture.",
         "technologies": [
@@ -35,8 +37,7 @@
             "Firebase",
             "MongoDB",
             "Node.js",
-            "JWT,"
-
+            "JWT"
         ],
         "liveLink": "https://tech-pack.vercel.app",
         "repoLink": "https://github.com/Beyond-Sifat/Tech-Pack"
@@ -44,8 +45,9 @@
     {
         "id": 3,
         "name": "Sports Management Website",
+        "category": "MERN",
         "image": "/projectPic/Sports.png",
-        "description": "Sports Club Management System (SCMS) is a web-based platform designed to streamline and simplify the management of sports clubs. It enables club administrators to efficiently handle court bookings, manage members, schedule events, and track resources, all from a centralized dashboard. With a modern frontend built using React and a backend powered by Node.js & Express, the system ensures a smooth, responsive, and secure experience. It also includes authentication for user role management (admins, members), real-time updates, and easy-to-use forms for managing bookings and registrations.The goal of SCMS is to reduce manual work, enhance coordination, and provide a seamless user experience for both club staff and members.",
+        "description": "Sports Club Management System (SCMS) is a web-based platform designed to streamline and simplify the management of sports clubs. It enables club administrators to efficiently handle court bookings, manage members, schedule events, and track resources, all from a centralized dashboard. With a modern frontend built using React and a backend powered by Node.js & Express, the system ensures a smooth, responsive, and secure experience. It also includes authentication for user role management (admins, members), real-time updates, and easy-to-use forms for managing bookings and registrations. The goal of SCMS is to reduce manual work, enhance coordination, and provide a seamless user experience for both club staff and members.",
         "technologies": [
             "React",
             "Node.js",
@@ -54,16 +56,36 @@
             "Tailwind CSS",
             "DaisyUI",
             "Firebase",
-            "stripe"
+            "Stripe"
         ],
         "liveLink": "https://sports-master-sm.web.app",
         "repoLink": "https://github.com/Beyond-Sifat/Assignment-12-client"
     },
     {
         "id": 4,
+        "name": "Pro Fast",
+        "category": "MERN",
+        "image": "/projectPic/Pro-fast.png",
+        "description": "Pro Fast is a web-based platform designed to streamline and simplify the delivery system.",
+        "technologies": [
+            "React",
+            "Node.js",
+            "MongoDB",
+            "Express.js",
+            "Tailwind CSS",
+            "DaisyUI",
+            "Firebase",
+            "Stripe"
+        ],
+        "liveLink": "https://fast-delivery-718a9.web.app",
+        "repoLink": "https://github.com/Beyond-Sifat/Pro_fast-delivery-client"
+    },
+    {
+        "id": 5,
         "name": "Plant Care Website",
+        "category": "Full-Stack",
         "image": "/projectPic/Plant.png",
-        "description": "A responsive website that insure plants health by track it watering time, watering amount build with built with React, Firebase, and MongoDB",
+        "description": "A responsive website that insure plants health by track it watering time, watering amount build with React, Firebase, and MongoDB",
         "technologies": [
             "React",
             "Tailwind CSS",
@@ -77,8 +99,9 @@
         "repoLink": "https://github.com/Beyond-Sifat/Assignment-10-client"
     },
     {
-        "id": 5,
+        "id": 6,
         "name": "Food Tracking Website",
+        "category": "Full-Stack",
         "image": "/projectPic/Food.png",
         "description": "A responsive web app to track food items' expiry dates, alert users about nearly expired and expired foods, built with React, Firebase, and MongoDB",
         "technologies": [

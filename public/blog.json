@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "React Compiler & React 19: Why Manual Memoization Is Fading Out",
+    "category": "Frontend",
+    "date": "November 2026",
+    "readTime": "4 min read",
+    "summary": "With the React Compiler reaching production stability alongside React 19.x features like Actions and use(), component codebases are becoming cleaner and faster by default.",
+    "tags": ["React 19", "React Compiler", "Performance"],
+    "content": [
+      "For years, React developers spent significant effort wrapping functions and values in useMemo and useCallback to prevent unnecessary re-renders. With the React Compiler now widely adopted in production React 19 codebases, automatic memoization handles most of that optimization at build time.",
+      "Alongside compiler-driven performance, React 19 primitives such as native Actions for async form mutations, the use() hook for reading promises and context, and newer 19.x additions like useEffectEvent have drastically reduced boilerplate.",
+      "The practical takeaway for frontend engineers in 2026: write clean, idiomatic state and component logic first, and let the compiler optimize rendering—reserving manual profiling for genuine bottlenecks."
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Why TypeScript Became GitHub's Top Language in the AI Era",
+    "category": "Ecosystem",
+    "date": "November 2026",
+    "readTime": "5 min read",
+    "summary": "TypeScript's strict type system acts as a guardrail for AI coding agents, dramatically reducing hallucinations and making TS the dominant language on GitHub.",
+    "tags": ["TypeScript", "AI Coding", "DX"],
+    "content": [
+      "Driven by the surge in AI-assisted software engineering, TypeScript climbed to become the most-used language on GitHub. Far from slowing teams down, static types have turned out to be one of the biggest productivity multipliers when working with coding agents.",
+      "When an AI assistant edits multiple files across a React or Node.js app, explicit interfaces, Zod schemas, and compiler checks immediately catch mismatched props or API contracts before runtime.",
+      "At the same time, senior engineers still need to guard against type bloat—keeping types readable and pragmatic rather than over-engineered."
+    ]
+  },
+  {
+    "id": 3,
+    "title": "From Inline Autocomplete to Autonomous Coding Agents in 2026",
+    "category": "AI & Tools",
+    "date": "October 2026",
+    "readTime": "5 min read",
+    "summary": "Developer workflows have evolved beyond single-line autocomplete toward multi-file IDE agents, CLI runners, and TypeScript-native AI SDKs.",
+    "tags": ["AI Agents", "Vercel AI SDK", "Workflow"],
+    "content": [
+      "The 2026 JS/TS toolchain looks very different from two years ago. Instead of relying solely on inline ghost text, developers now pair AI-native editors with terminal agents that can run tests, fix lint errors, and verify builds end-to-end.",
+      "On the product side, libraries like the Vercel AI SDK and TypeScript-first agent frameworks make it straightforward to stream structured UI responses, tool calls, and real-time updates directly inside React apps.",
+      "Understanding both how to orchestrate these tools and how to review their architectural boundaries—especially around client vs. server code—is now a core frontend skill."
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Vite vs. Full-Stack Frameworks: Picking the Right Stack in 2026",
+    "category": "Architecture",
+    "date": "October 2026",
+    "readTime": "4 min read",
+    "summary": "With Create React App officially retired, choosing between ESM-first Vite SPAs and React Server Component frameworks comes down to interactivity and data needs.",
+    "tags": ["Vite", "RSC", "Next.js"],
+    "content": [
+      "With legacy Create React App templates completely retired, modern React projects cleanly split into two camps: ultra-fast Vite Single Page Applications for interactive client apps, and full-stack frameworks like Next.js when SEO and server-side data fetching matter.",
+      "React Server Components (RSCs) and Server Functions have matured into standard patterns for keeping database queries and sensitive logic off client bundles, improving Time-to-Interactive on content-heavy pages.",
+      "For portfolios, dashboards, and rich client-side tools, Vite + React 19 + Tailwind CSS remains one of the fastest, leanest setups available."
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Flutter + Web Teams: Lessons from Shipping Cross-Platform UIs",
+    "category": "Mobile & UI",
+    "date": "September 2026",
+    "readTime": "4 min read",
+    "summary": "How component thinking in React translates cleanly to Flutter widget trees, and why shared design tokens speed up multi-platform delivery.",
+    "tags": ["Flutter", "React", "Cross-Platform"],
+    "content": [
+      "Working across both web frontends and Flutter mobile apps highlights how similar modern declarative UI frameworks have become. Component composition in React maps naturally to Flutter's widget tree.",
+      "The biggest productivity boost comes from aligning spacing, typography, and color tokens across web and mobile—and tracking edge cases cleanly in Jira and ClickUp during sprint handoffs.",
+      "Keeping state predictable and separating API services from UI widgets makes both platforms much easier to maintain."
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Tailwind CSS v4: Faster Builds and Native CSS-First Theming",
+    "category": "Frontend",
+    "date": "August 2026",
+    "readTime": "3 min read",
+    "summary": "Tailwind v4 drops heavy config files in favor of CSS-native variables, zero-config content detection, and sub-second incremental rebuilds.",
+    "tags": ["Tailwind v4", "CSS", "Design Tokens"],
+    "content": [
+      "Tailwind CSS v4 embraces native CSS custom properties and a Rust-powered engine, making Vite builds noticeably faster while simplifying dark mode and theme overrides.",
+      "Defining semantic tokens in :root and html.dark lets components stay clean without scattering hardcoded hex values across JSX files.",
+      "Combined with Motion and GSAP, Tailwind v4 gives frontend developers a lean foundation for highly interactive interfaces."
+    ]
+  }
+]

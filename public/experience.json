@@ -1,0 +1,52 @@
+[
+  {
+    "id": "part-time-current",
+    "role": "Part-Time Software Developer",
+    "company": "[Update Company Name]",
+    "location": "[Update Location / Remote]",
+    "duration": "[Start Month Year] - Present",
+    "periodBadge": "Part-Time · Current",
+    "status": "current",
+    "workType": "[Remote / Hybrid / On-site]",
+    "summary": "Currently working part-time building and maintaining frontend and full-stack features. Update this summary with your day-to-day responsibilities and impact.",
+    "highlights": [
+      "[Update] Developing responsive UI components and integrating REST APIs.",
+      "[Update] Collaborating with the product team on feature delivery and bug fixes."
+    ],
+    "tools": ["React", "JavaScript", "Tailwind CSS", "Git"]
+  },
+  {
+    "id": "digispert-intern",
+    "role": "Frontend Developer (Intern)",
+    "company": "Digispert Technology Limited",
+    "location": "Lagos, Nigeria (Remote)",
+    "duration": "April 2026 - September 2026",
+    "periodBadge": "6 Months · Internship",
+    "status": "completed",
+    "workType": "Remote",
+    "summary": "Completed a 6-month remote internship contributing to production web applications and cross-platform mobile apps.",
+    "highlights": [
+      "Built and refined responsive frontend interfaces for web projects using modern component architecture.",
+      "Developed cross-platform mobile app screens and interactive flows using Flutter.",
+      "Tracked sprints, tasks, and bug reports collaboratively with engineering and product teams using Jira and ClickUp."
+    ],
+    "tools": ["React", "Flutter", "Tailwind CSS", "REST API", "Jira", "ClickUp"]
+  },
+  {
+    "id": "digispert-contract",
+  "role": "Frontend Developer (Contract)",
+  "company": "Digispert Technology Limited",
+  "location": "Lagos, Nigeria (Remote)",
+  "duration": "October 2026 - Present",
+  "periodBadge": "Contract · Current",
+  "status": "current",
+  "workType": "Remote",
+  "summary":
+    "Continuing with Digispert Technology Limited on a contract basis, shipping web interfaces and Flutter mobile features.",
+  "highlights": [
+    "Delivering production frontend modules and Flutter mobile app updates.",
+    "Coordinating sprints, tasks, and QA workflows via Jira and ClickUp."
+  ],
+  "tools": ["React", "Flutter", "Tailwind CSS", "Jira", "ClickUp"]
+  }
+]
