@@ -111,5 +111,28 @@
         ],
         "liveLink": "https://track-food.web.app",
         "repoLink": "https://github.com/Beyond-Sifat/Assignment-11-client"
+    },
+    {
+        "id": 7,
+        "name": "AI Dengue Prediction System",
+        "category": "Full-Stack",
+        "image": "/projectPic/dengue_system.png",
+        "description": "A team project built for the EDU AI Engineering Hackathon 2026 and selected for the final round. It forecasts dengue cases 2, 3 and 4 weeks ahead for 60 urban wards in five Bangladeshi city areas, using rainfall lags and other weather history with a Random Forest model. Each ward gets a risk level (Low, Medium, High, Critical), and the system turns the forecast into a supply plan for saline bags, diagnostic kits, hospital beds and spraying crews, with prioritization under limited stock and intra-city hospital overflow routing.",
+        "technologies": [
+            "Next JS",
+            "Python",
+            "React",
+            "Node.js",
+            "Express.js",
+            "Dotenv",
+            "NumPy",
+            "FastAPI",
+            "Uvicorn",
+            "scikit-learn",
+            "Pandas",
+            "Random Forest"
+        ],
+        "liveLink": "https://al-dengue-system-frontend.vercel.app",
+        "repoLink": "https://github.com/Beyond-Sifat/Al-Dengue-system"
     }
 ]

@@ -109,7 +109,7 @@ const Banner = () => {
                         </button>
 
                         <a
-                            href="https://drive.google.com/file/d/1vrwY6JXCO2pzZqrFe7aLGxx3Y-7sSwEb/view?usp=sharing"
+                            href="https://drive.google.com/file/d/1na94OKnj4yLAfFQPMZ2kzZvb1mk_Lh0p/view?usp=sharing"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn-outline-motion inline-flex min-h-[46px] items-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold"

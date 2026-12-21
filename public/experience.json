@@ -2,18 +2,18 @@
   {
     "id": "part-time-current",
     "role": "Part-Time Software Developer",
-    "company": "[Update Company Name]",
-    "location": "[Update Location / Remote]",
-    "duration": "[Start Month Year] - Present",
+    "company": "Ta'sis Foundation",
+    "location": "Chawkbazar, Chittagong (Hybrid)",
+    "duration": "October 2026 - Present",
     "periodBadge": "Part-Time · Current",
     "status": "current",
-    "workType": "[Remote / Hybrid / On-site]",
+    "workType": "Hybrid",
     "summary": "Currently working part-time building and maintaining frontend and full-stack features. Update this summary with your day-to-day responsibilities and impact.",
     "highlights": [
       "[Update] Developing responsive UI components and integrating REST APIs.",
       "[Update] Collaborating with the product team on feature delivery and bug fixes."
     ],
-    "tools": ["React", "JavaScript", "Tailwind CSS", "Git"]
+    "tools": ["React", "JavaScript", "Tailwind CSS", "Git", "Next.JS", "SSLCommerz", "EmailJS"]
   },
   {
     "id": "digispert-intern",
